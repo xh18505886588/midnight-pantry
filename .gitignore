@@ -1,0 +1,6 @@
+# OS / editor noise only.
+# NOTE: .kiro/ must stay committed — Kiroween rules require it at repo root.
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

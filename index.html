@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Pantry — Rescue tonight's dinner from the graveyard</title>
+<meta name="description" content="A haunted-house fridge companion: rank ingredients by expiry urgency, summon recipes that rescue them first, and shop once for what's missing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%83%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="fog fog-a" aria-hidden="true"></div>
+<div class="fog fog-b" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="sconce sconce-left" aria-hidden="true"><span class="flame"></span></div>
+  <div class="hero-text">
+    <p class="eyebrow">🎃 Kiroween 2026 · Costume Contest</p>
+    <h1>Midnight Pantry</h1>
+    <p class="tagline">Your fridge is haunted by food about to expire.<br>Rescue it — one cursed recipe at a time.</p>
+  </div>
+  <div class="sconce sconce-right" aria-hidden="true"><span class="flame"></span></div>
+  <div class="souls" role="status" aria-label="Souls saved counter">
+    <span class="souls-icon" aria-hidden="true">👻</span>
+    <div>
+      <strong id="souls-count">0 souls saved</strong>
+      <span id="souls-detail">Cook a summoned recipe to rescue ingredients</span>
+    </div>
+  </div>
+</header>
+
+<div class="banner" id="rescue-banner" hidden>
+  <span aria-hidden="true">🕯️</span>
+  <p id="rescue-text"></p>
+</div>
+
+<main class="layout">
+  <!-- Pantry -->
+  <section class="panel" aria-labelledby="pantry-heading">
+    <h2 id="pantry-heading"><span aria-hidden="true">🧺</span> The Haunted Shelf</h2>
+    <p class="panel-hint">What is lurking in your fridge, and how long until it turns?</p>
+
+    <form id="add-form" novalidate>
+      <div class="field">
+        <label for="ing-name">Ingredient</label>
+        <input id="ing-name" name="name" type="text" placeholder="e.g. Eggs" autocomplete="off" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="ing-qty">Quantity</label>
+          <input id="ing-qty" name="qty" type="text" placeholder="6 pcs" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ing-days">Days left</label>
+          <input id="ing-days" name="days" type="number" min="0" max="60" step="1" placeholder="2" required>
+        </div>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">Add to the shelf</button>
+    </form>
+
+    <div class="chips" aria-label="Quick add common ingredients">
+      <span class="chips-label">Quick add:</span>
+      <span id="chip-row"></span>
+    </div>
+
+    <ul class="shelf" id="shelf"></ul>
+    <div class="empty" id="shelf-empty">
+      <p>The shelf is bare and the candles are low.</p>
+      <button type="button" class="btn btn-ghost" id="seed-btn">Stock it with a sample pantry</button>
+    </div>
+  </section>
+
+  <!-- Recipes -->
+  <section class="panel panel-wide" aria-labelledby="summon-heading">
+    <h2 id="summon-heading"><span aria-hidden="true">📜</span> Summon a Recipe</h2>
+    <p class="panel-hint">Cursed scrolls ranked by how many urgent ingredients they rescue.</p>
+
+    <div class="summon-controls">
+      <label for="time-filter">Max cooking time</label>
+      <select id="time-filter">
+        <option value="">Any</option>
+        <option value="15">≤ 15 min</option>
+        <option value="25">≤ 25 min</option>
+        <option value="40">≤ 40 min</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="summon-btn">✨ Summon recipes</button>
+    </div>
+
+    <div class="recipes" id="recipes"></div>
+    <div class="empty" id="recipes-empty">
+      <p>No spirits answer yet. Add ingredients to the shelf, then summon.</p>
+    </div>
+  </section>
+
+  <!-- Shopping -->
+  <section class="panel" aria-labelledby="shopping-heading">
+    <h2 id="shopping-heading"><span aria-hidden="true">🛒</span> The Shopping Scroll</h2>
+    <p class="panel-hint">Pin a recipe and its missing ingredients gather here.</p>
+    <ul class="shopping" id="shopping"></ul>
+    <div class="empty" id="shopping-empty">
+      <p>Nothing to buy. Pin a recipe above and the scroll will fill itself.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" id="copy-btn" hidden>Copy list</button>
+    <p class="copy-note" id="copy-note" role="status" hidden>Copied to clipboard.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for Kiroween 2026 · Costume Contest · Spec-driven with Kiro — see the <code>.kiro/</code> folder in the repo.</p>
+  <p><a href="?demo=1">Open the judge demo</a> · <a href="#" id="reset-btn">Reset the pantry</a></p>
+</footer>
+
+<div class="bats" id="bats" aria-hidden="true"></div>
+
+<script src="logic.js"></script>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

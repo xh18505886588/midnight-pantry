@@ -1,0 +1,87 @@
+/**
+ * Midnight Pantry — built-in recipe library.
+ * Every dish is a real, cookable everyday recipe wearing a Halloween name.
+ * Ingredient names use the normalized vocabulary shared with the quick-add
+ * chips in app.js so PantryLogic matching is reliable.
+ */
+(function (global) {
+  'use strict';
+
+  var RECIPES = [
+    { id: 'graveyard-fried-rice', spookyName: 'Graveyard Fried Rice', name: 'Egg & Spring Onion Fried Rice', minutes: 15, difficulty: 1,
+      ingredients: ['rice', 'egg', 'spring onion', 'carrot', 'peas'],
+      blurb: 'Day-old rice rises again, golden and crisp at the edges.' },
+    { id: 'witchs-omelette', spookyName: "Witch's Cauldron Omelette", name: 'Cheese & Spinach Omelette', minutes: 10, difficulty: 1,
+      ingredients: ['egg', 'cheese', 'spinach', 'butter'],
+      blurb: 'A bubbling cauldron of eggs with a molten cheese heart.' },
+    { id: 'vampire-garlic-pasta', spookyName: 'Vampire-Repellent Garlic Pasta', name: 'Garlic Butter Pasta', minutes: 20, difficulty: 1,
+      ingredients: ['pasta', 'garlic', 'butter', 'cheese', 'herbs'],
+      blurb: 'Enough garlic to keep the whole crypt at bay.' },
+    { id: 'haunted-tomato-soup', spookyName: 'Haunted Tomato Soup', name: 'Roasted Tomato Soup', minutes: 35, difficulty: 1,
+      ingredients: ['tomato', 'onion', 'garlic', 'cream', 'bread'],
+      blurb: 'Blood-red, velvet-smooth, best served by candlelight.' },
+    { id: 'mummy-wraps', spookyName: 'Mummy Wraps', name: 'Chicken & Lettuce Wraps', minutes: 20, difficulty: 2,
+      ingredients: ['chicken', 'lettuce', 'carrot', 'cucumber', 'ginger'],
+      blurb: 'Crisp lettuce bandages around warm, gingery chicken.' },
+    { id: 'skeleton-stir-fry', spookyName: 'Skeleton Crew Stir-Fry', name: 'Beef & Broccoli Stir-Fry', minutes: 25, difficulty: 2,
+      ingredients: ['beef', 'broccoli', 'garlic', 'ginger', 'rice'],
+      blurb: 'Bare-bones weeknight stir-fry, all flavor, no fuss.' },
+    { id: 'pumpkin-curse-curry', spookyName: 'Pumpkin Curse Curry', name: 'Chicken & Potato Curry', minutes: 40, difficulty: 2,
+      ingredients: ['chicken', 'potato', 'onion', 'carrot', 'rice'],
+      blurb: 'A slow-simmered curse that tastes like comfort.' },
+    { id: 'ghost-noodle-bowl', spookyName: 'Ghost Noodle Bowl', name: 'Shrimp Garlic Noodles', minutes: 18, difficulty: 1,
+      ingredients: ['noodle', 'shrimp', 'garlic', 'spring onion', 'butter'],
+      blurb: 'Pale noodles drifting in garlic butter, shrimp like little ghosts.' },
+    { id: 'zombie-breakfast', spookyName: 'Zombie Breakfast Hash', name: 'Potato, Bacon & Egg Hash', minutes: 25, difficulty: 1,
+      ingredients: ['potato', 'bacon', 'egg', 'onion', 'bell pepper'],
+      blurb: 'Brings the dead back to life before 9 a.m.' },
+    { id: 'crypt-salad', spookyName: 'Crypt Garden Salad', name: 'Cucumber, Tomato & Herb Salad', minutes: 10, difficulty: 1,
+      ingredients: ['cucumber', 'tomato', 'lettuce', 'lemon', 'herbs'],
+      blurb: 'Fresh from the crypt garden, dressed in lemon moonlight.' },
+    { id: 'werewolf-meatballs', spookyName: 'Werewolf Meatballs', name: 'Pork Meatballs in Tomato Sauce', minutes: 45, difficulty: 2,
+      ingredients: ['pork', 'tomato', 'onion', 'garlic', 'bread'],
+      blurb: 'Savage little meatballs howling in a rich tomato sauce.' },
+    { id: 'phantom-fish', spookyName: 'Phantom Fish Parcels', name: 'Lemon Herb Baked Fish', minutes: 30, difficulty: 2,
+      ingredients: ['fish', 'lemon', 'herbs', 'potato', 'butter'],
+      blurb: 'Sealed parcels that vanish the moment they hit the table.' },
+    { id: 'banshee-burrito-bowl', spookyName: 'Banshee Burrito Bowl', name: 'Chicken, Corn & Bean Rice Bowl', minutes: 30, difficulty: 2,
+      ingredients: ['chicken', 'rice', 'corn', 'beans', 'cheese', 'tomato'],
+      blurb: 'It screams with flavor. The banshee approves.' },
+    { id: 'coffin-sandwich', spookyName: 'Coffin Club Sandwich', name: 'Ham, Cheese & Egg Sandwich', minutes: 12, difficulty: 1,
+      ingredients: ['bread', 'ham', 'cheese', 'egg', 'lettuce'],
+      blurb: 'Stacked, sealed, and buried under a layer of cheese.' },
+    { id: 'swamp-soup', spookyName: 'Swamp Creature Soup', name: 'Spinach, Potato & Bean Soup', minutes: 35, difficulty: 1,
+      ingredients: ['spinach', 'potato', 'beans', 'onion', 'garlic'],
+      blurb: 'Murky green and deeply nourishing, straight from the swamp.' },
+    { id: 'jack-o-lantern-stuffed-peppers', spookyName: "Jack-o'-Lantern Stuffed Peppers", name: 'Beef & Rice Stuffed Peppers', minutes: 50, difficulty: 3,
+      ingredients: ['bell pepper', 'beef', 'rice', 'tomato', 'cheese', 'onion'],
+      blurb: 'Carved peppers grinning with a beefy, cheesy filling.' },
+    { id: 'midnight-ramen', spookyName: 'Midnight Ramen', name: 'Egg & Mushroom Ramen', minutes: 20, difficulty: 1,
+      ingredients: ['noodle', 'egg', 'mushroom', 'spring onion', 'spinach'],
+      blurb: 'For the hour when the house is quiet and the stomach is not.' },
+    { id: 'cursed-cabbage-rolls', spookyName: 'Cursed Cabbage Rolls', name: 'Pork & Rice Cabbage Rolls', minutes: 55, difficulty: 3,
+      ingredients: ['cabbage', 'pork', 'rice', 'carrot', 'onion'],
+      blurb: 'Rolled tight like scrolls, simmered until the curse lifts.' },
+    { id: 'eyeball-pasta', spookyName: 'Eyeball Pasta', name: 'Tomato Pasta with Mozzarella Pearls', minutes: 25, difficulty: 2,
+      ingredients: ['pasta', 'tomato', 'cheese', 'herbs', 'garlic'],
+      blurb: 'Cheese pearls stare back from a tomato-red sauce.' },
+    { id: 'haunted-house-pancakes', spookyName: 'Haunted House Pancakes', name: 'Banana Yogurt Pancakes', minutes: 20, difficulty: 1,
+      ingredients: ['banana', 'yogurt', 'egg', 'milk'],
+      blurb: 'Fluffy stacks haunted by ripe bananas that refused to die quietly.' },
+    { id: 'spectral-sausage-skillet', spookyName: 'Spectral Sausage Skillet', name: 'Sausage, Potato & Pepper Skillet', minutes: 30, difficulty: 1,
+      ingredients: ['sausage', 'potato', 'bell pepper', 'onion'],
+      blurb: 'One pan, smoky edges, spirits optional.' },
+    { id: 'tofu-ghost-stirfry', spookyName: 'Tofu Ghost Stir-Fry', name: 'Tofu & Vegetable Stir-Fry', minutes: 20, difficulty: 1,
+      ingredients: ['tofu', 'broccoli', 'carrot', 'mushroom', 'ginger'],
+      blurb: 'Pale tofu cubes drifting through a garden of vegetables.' },
+    { id: 'apple-orchard-graveyard', spookyName: 'Orchard Graveyard Crumble', name: 'Apple & Yogurt Breakfast Crumble', minutes: 15, difficulty: 1,
+      ingredients: ['apple', 'yogurt', 'banana', 'bread'],
+      blurb: 'Last apples of the orchard, laid to rest under a crumble.' },
+    { id: 'full-moon-quesadilla', spookyName: 'Full Moon Quesadilla', name: 'Chicken & Cheese Quesadilla', minutes: 15, difficulty: 1,
+      ingredients: ['chicken', 'cheese', 'bell pepper', 'onion', 'bread'],
+      blurb: 'A golden full moon of melted cheese, cut into crescents.' }
+  ];
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = RECIPES;
+  global.PantryRecipes = RECIPES;
+})(typeof window !== 'undefined' ? window : globalThis);

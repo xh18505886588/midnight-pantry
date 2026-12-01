@@ -1,0 +1,1 @@
+{"description":"Re-run the Midnight Pantry logic test suite whenever the logic core or recipe data changes, so ranking/urgency regressions surface immediately.","name":"Run logic tests on save","then":{"command":"node tests/logic.test.js","type":"runCommand"},"version":"1","when":{"patterns":["logic.js","recipes.js"],"type":"fileEdited"}}
