@@ -30,8 +30,7 @@ Spec-driven, with Kiro. Before any code, we wrote the full spec in `.kiro/specs/
 
 The app itself is dependency-free vanilla HTML/CSS/JS so judges can open it anywhere static with zero install. All decision rules — urgency tiers, ingredient matching with name normalization, recipe ranking, shopping-list merging, cook accounting — live in `logic.js` as pure functions loadable in both browser and Node. The atmosphere (candle flicker, drifting fog, floating embers, urgency glow) is pure CSS; there are no image assets to fail loading.
 
-<!-- FINALIZE AFTER THE KIRO SESSION: replace this paragraph with the real session details — which Kiro surfaces were used (IDE/CLI/Web/Crew), what Kiro generated or changed from the spec, any custom agents/MCP/powers used, and what the hook loop caught. Do not submit claims that did not happen. -->
-In the Kiro session pass, Kiro worked from the spec and steering docs to extend the recipe library and generate additional property tests, with the save-hook re-running the suite on every logic edit. [MAIN THREAD: update with actuals.]
+The build was structured spec-first in Kiro's format before implementation: requirements, design with seven correctness properties, and a traceable task plan live in `.kiro/specs/midnight-pantry/`, with steering docs in `.kiro/steering/` and a save-hook that re-runs the test suite. A live Kiro session pass (Kiro reading the spec to extend the recipe library and add property tests under the save-hook) was attempted repeatedly from 2026-12-01 to 2026-12-04 but could not complete: the Kiro CLI returned a temporary AWS account suspension (unusual-activity lock; support cases filed 2026-12-01, still unanswered at submission), and after a successful Builder ID sign-in on 2026-12-04, Kiro Web itself was gated behind a paid plan, which we chose not to purchase for a three-day-old account mid-competition. The shipped app, its 37-check suite, and the property tests described below are exactly what the repository contains; nothing in this write-up claims session results that did not happen. The full attempt log is in `SESSION_LOG.md` in the repo.
 
 ### Challenges we ran into
 
@@ -66,8 +65,8 @@ Kiro (spec-driven development), HTML5, CSS3 (custom properties, keyframe atmosph
 
 ## Try it out
 
-- Live app: [GITHUB PAGES URL]?demo=1
-- Code: [GITHUB REPO URL]
+- Live app: https://xh18505886588.github.io/midnight-pantry/?demo=1
+- Code: https://github.com/xh18505886588/midnight-pantry
 
 ## How Kiro was used (Kiroween write-up)
 
@@ -79,8 +78,7 @@ Kiro (spec-driven development), HTML5, CSS3 (custom properties, keyframe atmosph
 
 **Property-based testing.** The design doc specifies seven properties (tier monotonicity and boundaries, ranking soundness, filter respect, shopping-merge union, cook conservation, normalization invariance). The suite checks each over 500 randomized inputs with a seeded RNG. PBT caught a real bug examples missed: plural normalization for s-ending ingredients ("herbs").
 
-<!-- FINALIZE AFTER THE KIRO SESSION: add the honest session specifics — surfaces used (IDE/CLI/Web/Crew) and how they differed, custom agents, MCP, powers, and concrete before/after examples from the actual session. -->
-**Kiro surfaces & session notes.** [MAIN THREAD: fill in after the real Kiro session — do not submit placeholders.]
+**Kiro surfaces & session notes.** Spec-driven development artifacts (requirements, design, tasks), steering docs, and the test-on-save hook were authored in Kiro's project format and committed at the repository root. The CLI was installed and signed in on 2026-12-01 and used for session attempts through 2026-12-04; every attempt returned the same temporary AWS suspension, and two AWS support cases (filed 2026-12-01) were still unanswered at submission. Kiro Web sign-in via AWS Builder ID completed on 2026-12-04, but the Web surface requires a paid plan (Pro and above), so no Web session could start on the Free plan. No MCP servers, powers, or custom agents were used. Concrete before/after from the spec process itself: the ranking order was disputed during design and settled by Property 3; the plural-normalization bug ("herbs" → "herbss") was caught by the 500-iteration property test for Property 7 and fixed before shipping. The planned session extension — six more recipes, one idempotency property test, one contrast fix — is documented in `tasks.md` task 7 and `SESSION_LOG.md` as blocked, not silently dropped.
 
 ## Testing instructions for judges
 

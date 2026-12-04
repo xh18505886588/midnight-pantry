@@ -42,15 +42,15 @@
   - [x] 6.5 localStorage persistence and `?demo=1` seeding
     - _Requirements: 6_
 
-- [ ] 7. Kiro session pass (after Kiro login is available)
-  - [ ] 7.1 Open the project in Kiro, let Kiro read the spec + steering, and have it execute remaining polish tasks from this plan
-  - [ ] 7.2 Use Kiro to extend the recipe library and generate additional property tests; review diffs
-  - [ ] 7.3 Enable the save-hook test loop and verify it fires on `logic.js` edits
+- [ ] 7. Kiro session pass — BLOCKED at submission time (see SESSION_LOG.md): Kiro CLI account temporarily suspended by AWS from 2026-12-01 (support cases unanswered); Kiro Web sign-in completed 2026-12-04 but the Web surface requires a paid plan, not purchased. Session tasks A/B/C (recipe extension, idempotency property test, contrast fix) documented but not executed; not marked complete.
+  - [ ] 7.1 Open the project in Kiro, let Kiro read the spec + steering, and have it execute remaining polish tasks from this plan — blocked (above)
+  - [ ] 7.2 Use Kiro to extend the recipe library and generate additional property tests; review diffs — blocked (above)
+  - [ ] 7.3 Enable the save-hook test loop and verify it fires on `logic.js` edits — hook committed (`.kiro/hooks/run-tests-on-save.json`); live firing not verified because no Kiro session could start
   - _Requirements: 4, 7_
 
 - [ ] 8. Submission packaging
-  - [ ] 8.1 Public GitHub repo with MIT license, `.kiro/` committed at root, README with run/test instructions
-  - [ ] 8.2 GitHub Pages deployment; verify the hosted URL cold-loads and demo mode works
-  - [ ] 8.3 Record ≤3-minute demo video, upload publicly to YouTube
+  - [x] 8.1 Public GitHub repo with MIT license, `.kiro/` committed at root, README with run/test instructions
+  - [x] 8.2 GitHub Pages deployment; verify the hosted URL cold-loads and demo mode works
+  - [x] 8.3 Record ≤3-minute demo video, upload publicly to YouTube
   - [ ] 8.4 Devpost submission: description, Kiro usage write-up, category = Costume Contest, bonus selections
-  - [ ] 8.5 Publish the Kiroween 2026 blog post (Blog Prize) and optional social post (Social Blitz)
+  - [x] 8.5 Publish the Kiroween 2026 blog post (Blog Prize)
