@@ -25,3 +25,11 @@
 - 任务 A/B/C：均未跑（CLI 停用、Web 付费墙）。无新增菜谱、无新增测试、无 CSS 改动。Hook 未触发（无会话、无 Kiro 内文件改动）。
 - 本地基线复验（助手本地执行，非 Kiro 会话）：2026-12-04 上午 `node tests/logic.test.js` 37 passed, 0 failed；菜谱 24 道；对比度基线：--ink-faint 4.92:1（原任务 C 修复点）、Resting 标签 11.74:1。
 - 收尾动作：SUBMISSION.md 两处占位符按诚实兜底文案填写（只声称真实存在的 .kiro 规格/steering/save-hook/PBT，如实披露会话因 AWS 停用与 Web 付费墙未跑成）；tasks.md 第 7 项标注 blocked、第 8 项已完成子项勾选；视频 1:57 段显示 tasks 未勾选，与兜底文案一致，不重录。20:30 做最后一次 CLI 实测：若解锁则补跑会话并更新文案；仍锁则按兜底文案提交 Devpost（死线 2026-12-05 06:00 台北）。
+
+## 2026-12-04 20:30 最终检查与 Devpost 提交记录
+
+- CLI 最后实测（2026-12-04 20:30 台北）：`timeout 60 ~/.local/bin/kiro-cli chat --no-interactive "Reply with exactly: KIRO_OK"` → Internal error (code -32603) “Your User ID is temporarily suspended...”（request_id 67b1e16d-3326-49a2-be11-0e2b2602c3e8）。仍锁，任务 A/B/C 未跑，按用户 17:30 批准的诚实兜底提交。
+- 提交前复核：`node tests/logic.test.js` 37 passed, 0 failed；SUBMISSION.md 无占位符；GitHub 读回 commit 89d9cc2767ddc16be245ad337cc015e365d16eb7（.kiro 在根目录、公开、MIT）；dev.to 博客已于 19:52 更新为诚实终版（「The session pass — an honest update」）。
+- Devpost 提交：2026-12-04 20:53 台北点击 Submit project（只点一次），确认横幅「Project submitted!」；项目页 https://devpost.com/software/midnight-pantry 状态「SUBMITTED TO — Kiroween 2026」，类别 Costume Contest，Bonus Blog 已选。死线 2026-12-05 06:00 台北，提交时余约 9 小时；死线前仍可编辑。
+- 兜底风险（如实记录）：Stage One 要求合理契合主题＋合理应用 Kiro 工具；.kiro 规格/steering/hook 与 PBT 均为真实产物，但无真实 Kiro 会话记录，Kiro 使用不足可能被取消资格，Technological Implementation 弱于真实会话版。评审至 2027-01-29，获奖约 2027-02-03 公布。
+- Didit 身份验证（4,000 credits）截至提交时仍未完成，与提交无关；用户完成验证后额度码以邮件发放（先到先得）。

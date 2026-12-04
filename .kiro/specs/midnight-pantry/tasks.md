@@ -52,5 +52,5 @@
   - [x] 8.1 Public GitHub repo with MIT license, `.kiro/` committed at root, README with run/test instructions
   - [x] 8.2 GitHub Pages deployment; verify the hosted URL cold-loads and demo mode works
   - [x] 8.3 Record ≤3-minute demo video, upload publicly to YouTube
-  - [ ] 8.4 Devpost submission: description, Kiro usage write-up, category = Costume Contest, bonus selections
+  - [x] 8.4 Devpost submission: description, Kiro usage write-up, category = Costume Contest, bonus selections — submitted 2026-12-04 20:53 Taipei (https://devpost.com/software/midnight-pantry)
   - [x] 8.5 Publish the Kiroween 2026 blog post (Blog Prize)
